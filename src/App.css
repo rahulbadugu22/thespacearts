@@ -1,0 +1,25 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Page entrance animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.app {
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Custom selection color */
+::selection {
+  background: var(--gold-primary);
+  color: #000;
+}

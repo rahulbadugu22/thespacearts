@@ -1,0 +1,213 @@
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('../assets/hero.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.2) 0%, rgba(5, 5, 5, 0.95) 100%);
+  z-index: 2;
+}
+
+/* Sparkle Ring to fill side spaces */
+.sparkle-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vw;
+  height: 80vw;
+  max-width: 1000px;
+  max-height: 1000px;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  animation: pulse 10s infinite alternate ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.6; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 1000px !important;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.main-title {
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  line-height: 1.1;
+  margin-bottom: 30px;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.main-title .script-font {
+  font-family: var(--font-script);
+  font-size: 1.4em;
+  font-weight: 400;
+  letter-spacing: 0;
+  display: inline-block;
+  margin-bottom: -15px;
+  line-height: 0.8;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto 40px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-outline {
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-primary);
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.btn-outline:hover {
+  background: var(--gold-primary);
+  color: #000;
+}
+
+/* Movie Stamp Logo */
+.hero-stamp {
+  position: absolute;
+  bottom: 8%;
+  right: 5%;
+  width: 220px;
+  height: 220px;
+  z-index: 15;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.2)) contrast(1.1);
+  opacity: 0.9;
+  transition: var(--transition-smooth);
+  transform: rotate(-12deg);
+}
+
+.hero-stamp:hover {
+  opacity: 1;
+  transform: rotate(-8deg) scale(1.05);
+  filter: drop-shadow(0 0 35px rgba(212, 175, 55, 0.5));
+}
+
+.hero-stamp img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.mouse {
+  width: 24px;
+  height: 40px;
+  border: 2px solid var(--text-muted);
+  border-radius: 20px;
+  position: relative;
+}
+
+.wheel {
+  width: 4px;
+  height: 8px;
+  background: var(--gold-primary);
+  border-radius: 2px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    padding: 120px 20px 100px;
+  }
+  .subtitle {
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+  }
+  .main-title {
+    font-size: 3rem;
+  }
+  .main-title .script-font {
+    font-size: 1.25em;
+    margin-bottom: -5px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    padding: 0 20px;
+    gap: 15px;
+  }
+  .description {
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+    padding: 0 10px;
+  }
+  .hero-stamp {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    margin: 40px auto 0;
+    width: 120px;
+    height: 120px;
+  }
+  .sparkle-ring {
+    width: 150vw;
+    height: 150vw;
+  }
+  .scroll-indicator {
+    display: none;
+  }
+}
